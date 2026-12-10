@@ -38,6 +38,25 @@ Research z 2026-12-10. Cíl: použít derogace Ústavního soudu jako nezávisl�
    v 007.
 3. Plné: napojit jako pravidlo do `formal/rules.py`.
 
+
+## Výsledky pilotu / Pilot results (2026-12-10)
+
+36 nálezů/usnesení z NALUS, 16 ručně ověřených derogací, spojeno proti místním dumpům:
+
+- **Spojení funguje pro derogace celých odstavců/paragrafů**: (akt, cesta uzlu, datum účinnosti) sedí
+  přesně mezi výrokem v NALUS a vazbou `ZRUSCAST` v 007 (nález jako `novela`, `účinnost-od` = datum derogace).
+- **Čistý příklad**: 289/2024 (Pl. ÚS 39/21) – 17 zrušených uzlů, 985 odkazů do nich celkem,
+  ale **0 odkazů ze znění datovaného po 2024-10-01** (pozdější znění aktu v 008 jsou). Kontrola
+  tedy rozlišuje, není prázdná.
+- **Spojitelných čistě je asi třetina**: z 16 derogací má 11 nějakou instrukci v 007, ale jen 4 jsou
+  `ZRUSCAST`; zbytek je `UPRAVUJE` (slovní/odstavcové úpravy). U 427/2024 v 007 instrukce chybí úplně.
+- **Otevřené kandidáty**: 160/2023 a 49/2021 – 68 odkazů ze znění po derogaci (56 různých cílů), uzl
+  ale v 003 po derogaci stále existuje, takže je před prohlášením „visutý" potřeba kontrola textu/potomků.
+
+Blokery: slovní derogace („ve slovech…") nemají vlastní fragment; `ZRUSCAST` ≠ derogace;
+uzly přežívají; odložená účinnost (používat `účinnost-od` z 007, ne datum nálezu); NALUS je HTML v cp1250.
+Lepší textový zdroj výroků: samotná e-Sbírka (618+ nálezů je běžných aktů Sbírky v 003).
+
 ## Testovací příklady
 | nález | Sbírka | zrušeno |
 |---|---|---|
