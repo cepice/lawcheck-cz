@@ -28,11 +28,15 @@ Caveat: fragment-level repeals are only 271 of 144 749 repeal instructions; most
 ## Prázdné cíle odkazů / Empty-target references
 
 - 13 204 interních odkazů bez cíle celkově; **1 425** (deduplikovaných) z aktuálního znění svého aktu.
-- Vzorek 38 z nich ověřen ručně proti zakonyprolidi.cz: **0 prokazatelně rozbitých odkazů**.
-  - 5 × cíl uveden zkratkou či krátkým názvem („z. z. ř.", „o zdravotních službách", „obchodního zákoníku"),
-  - 6 × akt odkazován číslem v poznámce pod čarou nebo v preambuli,
-  - 27 × cíl je platný, jen jej e-Sbírka nedokázala svázat (položka výčtu „3, 4 nebo 5", značka poznámky `<sup>7</sup>)`, příloha/tabulka, fráze místo §, nebo prostě nerozpoznaný §).
-- 95% horní mez pro podíl skutečných chyb při vzorku 38 je ~7,5 % (pravidlo tří), tj. až ~100 z 1 425 může být stále rozbitých.
+- Ověřeno ručně proti zakonyprolidi.cz: vzorek 38 + dalších 120 (aktů z roku 2000+).
+- Souhrn 120: **5 skutečně rozbitých** (4,2 %, všechny typu „zastaralé": cíl existoval, později byl zrušen –
+  např. 183/2006 § 184h odst. 5, 74/2015 § 4, 501/2002 § 70, 48/1997 § 45a, 172/1997 § 1a),
+  17 × cíl uveden zkratkou/krátkým názvem/opisem, 27 × číslo aktu v poznámce nebo preambuli,
+  67 × mezera v propojení (cíl existuje, e-Sbírka jej nesvázala), 4 nerozhodnuto.
+- Striktně „neexistoval a nikdy neexistoval": 0/120 → 95% horní mez ~3 % (se vzorkem 38: ~2,3 %).
+  Počítáme-li i zastaralé odkazy: 5/120 → horní mez ~9,5 % (spojeně 5/158: ~7,2 %).
+- Závěr: prázdné cíle jsou převážně mezery v propojení e-Sbírky, ne chyby v zákonech; malý vzorek neumí
+  systematickou chybu vyloučit.
 
 ### Úplná kontrola existence cílů odkazů / Full target-existence pass
 
