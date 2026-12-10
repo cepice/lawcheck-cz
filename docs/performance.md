@@ -37,6 +37,16 @@ python -X utf8 scripts\parallel_scan.py parse ndjson\003 "o.get('znění-fragmen
 
 Konverze 008 na NDJSON: 522 s jednorázově.
 
+### Naměřené zrychlení (003, 29 038 863 fragmentů, 6 jader)
+
+| Postup | Čas |
+|---|---|
+| stdlib průchod (odhad z 37 tis./s) | ~13 min |
+| paralelní orjson parse nad 32 částmi | **55,6 s** (~14×) |
+| paralelní bajtový regex nad 32 částmi | **35,3 s** (~22×) |
+
+Konverze 003 na NDJSON: 1 258 s jednorázově (~25 GB, `ndjson/` v .gitignore).
+
 ## Lean
 
 Lean build je malý (`lake build` ~9 s, jeden modul) a inkrementální – škálování tam znamená
