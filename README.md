@@ -3,6 +3,17 @@
 Formalize Czech law (e-Sbírka) and find contradictions / broken references, in the
 spirit of dvns-law (Italian law in Lean).
 
+## Formal core in Lean (lean/)
+
+`lean/Lawcheck.lean` formalises the core reference-validity notions – a provision's
+life interval, a reference's validity interval, dangling and never-existing targets –
+and proves `dangling_not_overlaps` and `neverExisted_no_overlap`. Lean 4, no Mathlib:
+
+```
+cd lean
+lake build
+```
+
 ## Data sources (open, no registration)
 
 - e-Sbírka open data: https://opendata.eselpoint.cz/datove-sady-esbirka/

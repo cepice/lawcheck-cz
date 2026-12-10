@@ -13,3 +13,7 @@ frag_text_hits.jsonl
 __pycache__/
 *.pyc
 .venv/
+
+# Lean
+lean/.lake/
+
