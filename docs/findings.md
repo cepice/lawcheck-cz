@@ -34,6 +34,20 @@ Caveat: fragment-level repeals are only 271 of 144 749 repeal instructions; most
   - 27 × cíl je platný, jen jej e-Sbírka nedokázala svázat (položka výčtu „3, 4 nebo 5", značka poznámky `<sup>7</sup>)`, příloha/tabulka, fráze místo §, nebo prostě nerozpoznaný §).
 - 95% horní mez pro podíl skutečných chyb při vzorku 38 je ~7,5 % (pravidlo tří), tj. až ~100 z 1 425 může být stále rozbitých.
 
+### Úplná kontrola existence cílů odkazů / Full target-existence pass
+
+Všech 12,16 M odkazů → 3 664 117 různých cílových fragmentů, z toho 3 658 895 nalezeno
+v dumpu ustanovení (29,04 M fragmentů), 5 222 visutých cílů, 0 chybějících cílových dokumentů.
+
+| Kategorie visutých cílů | Počet |
+|---|---|
+| Akty EU (`eli/eu/...`) – nejsou součástí českého korpusu | 5 105 |
+| České – ustanovení v budoucích/neurčených zněních, dosud nezveřejněno v e-Sbírce | 94 |
+| České – odkaz na celý dokument; všech 14 aktů existuje v 002, v 003 pro ně zatím nejsou fragmenty | 23 |
+
+Závěr: **žádný odkaz na ustanovení, které by v dnešním českém právu mělo existovat, není visutý.**
+Všechny problémy jsou buď mimo český korpus (EU), nebo jde o dosud nezveřejněný budoucí obsah.
+
 ## Textové kontroly / Text checks
 
 Plný běh na opraveném streamovacím parseru: 29,04 M fragmentů, z toho 5,70 M v aktuálním znění
