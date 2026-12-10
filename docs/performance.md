@@ -27,6 +27,16 @@ python -X utf8 scripts\parallel_scan.py parse ndjson\003 "o.get('znění-fragmen
   parse režim používá orjson. Při 6 jádrech ~10-30× rychlejší než opakovaný stdlib průchod.
 - Vhodné pro nové kontroly, které půjdou opakovaně nad stejným korpusem.
 
+### Naměřené zrychlení (008, 12 162 869 odkazů, 6 jader)
+
+| Postup | Čas |
+|---|---|
+| stdlib průchod (odhad z 37 tis./s) | ~5,5 min |
+| paralelní orjson parse nad 16 částmi | **31,8 s** (~10×) |
+| paralelní bajtový regex nad 16 částmi | **13,0 s** (~25×) |
+
+Konverze 008 na NDJSON: 522 s jednorázově.
+
 ## Lean
 
 Lean build je malý (`lake build` ~9 s, jeden modul) a inkrementální – škálování tam znamená
