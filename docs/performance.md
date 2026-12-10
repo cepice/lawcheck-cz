@@ -1,0 +1,33 @@
+# Výkon / Performance
+
+Měřeno 2026-12-10 na Windows, Python 3.14, 6 jader.
+
+## Kde se čas ztrácí
+
+| Krok | Propustnost |
+|---|---|
+| gzip dekomprese (stdlib) | 367 MB/s (25 GB dump ≈ 70 s) |
+| parsování položek (stdlib `raw_decode`) | **37 tisíc položek/s** (29 M fragmentů ≈ 13 min) |
+| parsování NDJSON řádků (orjson) | **80 tisíc položek/s** (2,2×) |
+| syrový bajtový regex nad NDJSON | **200 tisíc položek/s** (5,4×) |
+
+`isal` (zrychlená dekomprese) na Windows/Python 3.14 nemá zkompilovaný modul, takže gzip zůstává
+stdlib – dekomprese ale není úzké hrdlo, tím je opakované parsování téhož dumpu.
+
+## Architektura „index jednou, skenuj mnohokrát"
+
+```
+python -X utf8 scripts\to_ndjson.py 003.json.gz ndjson\003 32   # jednorázově, ~13 min
+python -X utf8 scripts\parallel_scan.py regex ndjson\003 "<regex>" 6
+python -X utf8 scripts\parallel_scan.py parse ndjson\003 "o.get('znění-fragment-odlišná-účinnost')" 6
+```
+
+- Konverze: jeden pomalý průchod, 32 NDJSON částí (~25 GB, `ndjson/` je v .gitignore).
+- Každá další kontrola: paralelně přes části; regex režim neparsuje JSON vůbec,
+  parse režim používá orjson. Při 6 jádrech ~10-30× rychlejší než opakovaný stdlib průchod.
+- Vhodné pro nové kontroly, které půjdou opakovaně nad stejným korpusem.
+
+## Lean
+
+Lean build je malý (`lake build` ~9 s, jeden modul) a inkrementální – škálování tam znamená
+přidávat tvrzení, ne zrychlovat. Pro paralelní build více modulů slouží `lake build -j`.
