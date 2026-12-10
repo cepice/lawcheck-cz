@@ -72,6 +72,17 @@ v žádném z 32 znění zákona v e-Sbírce nikdy nebylo (ani v 007 není vlož
 téhož výčtu (§ 94c, 94l, 94p, 96a, 122a, 162…) existují. Výhrada: položky mohly být myšleny
 na jiný, nejmenovaný předpis.
 
+### Živé vs. mrtvé zastaralé odkazy / Live vs. moot stale references
+
+All 12 stale references were re-checked against today's wording (zakonyprolidi.cz):
+
+| Verdikt | Počet | Příklad |
+|---|---|---|
+| **Živá vada dnes** | **3** | § 8f odst. 1 nařízení vlády č. 245/2004 Sb. stále odkazuje na § 2 (zrušen k 2012-08-01) |
+| Mrtvé (odkazující předpis byl mezitím zrušen) | 9 | 40/1964 Sb. (§ 858 odst. 1 → § 355, § 372) zrušen 2014; 109/1964, 13/1985 zrušeny 1992; 114/1988 2012; 393/1991 1994 |
+
+Pattern: the stale references were never repaired while the act was in force - in every case the text still cites the repealed provision in the act's last version. The three live ones are limited in impact (§ 2 only defined terms; the reductions still refer to § 5-8, which exist), but they are genuine broken references in current law.
+
 Metodická výhrada: fragmentový strom posledního znění bývá jen částečný (např. 148/1998: 4 %
 cest, 328/1999: 14 %), takže rozhodující jsou jen datované vazby v 007 nebo existence dnes.
 
