@@ -1,0 +1,82 @@
+# Nálezy / Findings
+
+Experimentální výsledky k 2026-12-10, e-Sbírka otevřená data (snapshot 2026-12-09).
+An experiment, V1: the official Collection of Laws is authoritative and this is informative only.
+
+## Čísla o datech / Data
+
+| Co | Hodnota |
+|---|---|
+| Právní akty v e-Sbírce | 46 138 |
+| Odkazy mezi ustanoveními (008) | 12 162 869 |
+| Z toho e-Sbírka označuje `odkaz-vyžaduje-revizi` | 4 366 113 |
+| Konsolidační (novelizační) vazby (007) | 728 791 |
+| Odkazů na celý akt (`JINYPRED`) | 4 043 582 |
+
+`odkaz-vyžaduje-revizi` is e-Sbírka's own curation flag ("machine resolution uncertain,
+a human must check"), **not** a verdict that the reference is invalid.
+
+## Časové kontroly / Temporal checks
+
+| Kontrola | Výsledek |
+|---|---|
+| Odkaz na ustanovení, které už bylo zrušeno (fragment-level, s datem účinnosti) | **0** |
+| Odkaz do aktu, který v době znění už skončil (metadata datum zrušení / účinnosti do) | **0** |
+
+Caveat: fragment-level repeals are only 271 of 144 749 repeal instructions; most repeal whole acts.
+
+## Prázdné cíle odkazů / Empty-target references
+
+- 13 204 interních odkazů bez cíle celkově; **1 425** (deduplikovaných) z aktuálního znění svého aktu.
+- Vzorek 38 z nich ověřen ručně proti zakonyprolidi.cz: **0 prokazatelně rozbitých odkazů**.
+  - 5 × cíl uveden zkratkou či krátkým názvem („z. z. ř.", „o zdravotních službách", „obchodního zákoníku"),
+  - 6 × akt odkazován číslem v poznámce pod čarou nebo v preambuli,
+  - 27 × cíl je platný, jen jej e-Sbírka nedokázala svázat (položka výčtu „3, 4 nebo 5", značka poznámky `<sup>7</sup>)`, příloha/tabulka, fráze místo §, nebo prostě nerozpoznaný §).
+- 95% horní mez pro podíl skutečných chyb při vzorku 38 je ~7,5 % (pravidlo tří), tj. až ~100 z 1 425 může být stále rozbitých.
+
+## Textové kontroly / Text checks
+
+Plný běh na opraveném streamovacím parseru: 29,04 M fragmentů, z toho 5,70 M v aktuálním znění
+(`scripts/10_text_checks.py`, výstup `out/full/`).
+
+| Třída | Nálezů | Úroveň |
+|---|---|---|
+| Opakovaná slova | 0 | 177 surových shod byly legitimní spojení římských číslic („II II.") |
+| Nemožná data | 0 | |
+| Obrácené rozsahy dat | 0 | |
+| `§ 0` / `odst. 0` | 1 | high (odst_0 v příloze, 38/2019 Sb. m. s.) |
+| Číslování (mezery a duplicity) | 3 796 | 32 medium (duplicitní §), 3 764 low (mezery) |
+| Použití před definicí | 0 | |
+
+Limit: v 003 nese většina fragmentů jen krátký nadpis („§ 5."), ne plný text, takže textové
+kontroly mají tenký podklad – je to limit dat, ne nutně selhání detektorů. Duplicitní § (medium)
+stojí za pohled (např. 1985/133 má § 39 dvakrát, 1977/102 § 8 dvakrát).
+
+## Hlubší kontrola 42 nerozpoznaných interních odkazů / Deep check of 42 unresolved internal refs
+
+Vzorek omezený na INTUSTAN odkazy s prázdným cílem, u nichž citované § nebylo v žádném znění aktu nalezeno.
+Verdikty: (a) skutečně rozbitý odkaz, (b) zastaralý (cíl byl dříve zrušen), (c) dopředný odkaz, (d) mezera v propojení, (e) nerozhodnuto.
+
+| Verdikt | Počet |
+|---|---|
+| (a) skutečně rozbitý | **7** |
+| (b) zastaralý | 12 |
+| (d) mezera v propojení | 6 |
+| (e) nerozhodnuto | 17 |
+
+### Nález: § 193 zákona č. 183/2006 Sb. (stavební zákon)
+
+Zmocňovací výčet v § 193 odkazuje na § 161a odst. 7 a § 184c odst. 3, § 184e odst. 6,
+§ 184f odst. 5, § 184g odst. 5, § 184h odst. 5, § 184i odst. 4 – žádné z těchto ustanovení
+v žádném z 32 znění zákona v e-Sbírce nikdy nebylo (ani v 007 není vloženo). Ostatní položky
+téhož výčtu (§ 94c, 94l, 94p, 96a, 122a, 162…) existují. Výhrada: položky mohly být myšleny
+na jiný, nejmenovaný předpis.
+
+Metodická výhrada: fragmentový strom posledního znění bývá jen částečný (např. 148/1998: 4 %
+cest, 328/1999: 14 %), takže rozhodující jsou jen datované vazby v 007 nebo existence dnes.
+
+## Co formalizace nezachytí
+
+Viz [method.md](method.md): neurčité pojmy („přiměřený", „zpravidla", „bez zbytečného odkladu")
+zůstávají v modelu jako neinterpretované predikáty; nástroj kontroluje existenci ustanovení,
+graf odkazů, časovou platnost a strukturu, ne výklad soudce.

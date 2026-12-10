@@ -1,0 +1,15 @@
+# Data dumps (large, downloadable from e-Sbírka)
+*.json.gz
+*.jsonl.gz
+refs_*.json*
+act_last_state.json
+dangling_targets.json
+
+# Generated output
+out/
+frag_text_hits.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.venv/
