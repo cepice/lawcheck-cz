@@ -50,8 +50,12 @@ Research z 2026-12-10. Cíl: použít derogace Ústavního soudu jako nezávisl�
   tedy rozlišuje, není prázdná.
 - **Spojitelných čistě je asi třetina**: z 16 derogací má 11 nějakou instrukci v 007, ale jen 4 jsou
   `ZRUSCAST`; zbytek je `UPRAVUJE` (slovní/odstavcové úpravy). U 427/2024 v 007 instrukce chybí úplně.
-- **Otevřené kandidáty**: 160/2023 a 49/2021 – 68 odkazů ze znění po derogaci (56 různých cílů), uzl
-  ale v 003 po derogaci stále existuje, takže je před prohlášením „visutý" potřeba kontrola textu/potomků.
+- **Otevřené kandidáty**: 160/2023 a 49/2021 – 68 odkazů ze znění po derogaci (56 různých cílů). Dodatečná
+  kontrola: všech 56 cílových IRI v 003 existuje, žádný není visutý IRI. Kontrola je ale jen na úrovni uzlů
+  (potomci nenesou text), takže jestli zrušená slova skutečně zmizela, nerozhodne – je potřeba kontrola
+  listů. Počty potomků naznačují neúplné odstranění: 128/2000 § 73 odst. 1 spadl po 2024-01-01 ze 3 na 1,
+  zatímco 247/1995 § 48 má 5 potomků v každém znění i po 49/2021 (možné znovuvložení nebo derogace
+  nepromítnutá do konsolidovaného znění).
 
 Blokery: slovní derogace („ve slovech…") nemají vlastní fragment; `ZRUSCAST` ≠ derogace;
 uzly přežívají; odložená účinnost (používat `účinnost-od` z 007, ne datum nálezu); NALUS je HTML v cp1250.
