@@ -67,10 +67,17 @@ Verdikty: (a) skutečně rozbitý odkaz, (b) zastaralý (cíl byl dříve zruše
 ### Nález: § 193 zákona č. 183/2006 Sb. (stavební zákon)
 
 Zmocňovací výčet v § 193 odkazuje na § 161a odst. 7 a § 184c odst. 3, § 184e odst. 6,
-§ 184f odst. 5, § 184g odst. 5, § 184h odst. 5, § 184i odst. 4 – žádné z těchto ustanovení
-v žádném z 32 znění zákona v e-Sbírce nikdy nebylo (ani v 007 není vloženo). Ostatní položky
-téhož výčtu (§ 94c, 94l, 94p, 96a, 122a, 162…) existují. Výhrada: položky mohly být myšleny
-na jiný, nejmenovaný předpis.
+§ 184f odst. 5, § 184g odst. 5, § 184h odst. 5, § 184i odst. 4. Ostatní položky téhož výčtu
+(§ 94c, 94l, 94p, 96a, 122a, 162…) existují.
+
+Nezávislé ověření (zakonyprolidi.cz, mze.gov.cz, e-Sbírka SPARQL) nález upravilo: ustanovení
+**existovala** (§ 161a „Národní geoportál územního plánování", § 184c „Elektronické úkony",
+§ 184e–184i evidence a informační systémy; § 184h odst. 5 je doloženo), ale byla později
+ze zákona odstraněna, zatímco § 193 je dál cituje. V závěrečném znění se tělo zákona přesouvá
+z § 184b rovnou na § 184j a tato ustanovení se vyskytují už jen uvnitř § 193 – jde tedy
+o skutečné visuté odkazy (dangling references), ne o odkazy na nikdy neexistující ustanovení.
+e-Sbírka nemá na úrovni odstavců záznam o jejich vložení/odstranění (bloková novelizační
+instrukce se v 007 neprojeví), takže přesná novela nebyla dohledatelná.
 
 ### Živé vs. mrtvé zastaralé odkazy / Live vs. moot stale references
 
