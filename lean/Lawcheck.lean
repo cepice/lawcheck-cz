@@ -64,4 +64,29 @@ theorem neverExisted_no_overlap (r : Reference) (lives : List Life)
 def SelfReference (r : Reference) : Prop :=
   r.src = r.tgt
 
+/-- Ustanovení existuje v čase `t`. -/
+def InForceAt (l : Life) (t : Nat) : Prop :=
+  l.from_ ≤ t ∧ t < l.to_
+
+/-- Cíl visutého odkazu v době odkazu neexistuje. -/
+theorem dangling_target_not_in_force (r : Reference) (l : Life) (h : Dangling r l) :
+    ¬ InForceAt l r.inForceFrom := by
+  intro ⟨_, hlt⟩
+  exact absurd hlt (Nat.not_lt.mpr h.2)
+
+/-- Cíl, který nikdy neexistoval, nemůže být visutý v žádném životě. -/
+theorem neverExisted_not_dangling (r : Reference) (lives : List Life)
+    (h : NeverExisted r lives) : ∀ l ∈ lives, ¬ Dangling r l := by
+  intro l hl hd
+  exact h l hl hd.1.symm
+
+/-- Rozhodovací kontrola visutých odkazů (běží v prohlížeči dat). -/
+def anyDangling (r : Reference) (lives : List Life) : Bool :=
+  lives.any fun l => decide (r.tgt = l.prov) && decide (l.to_ ≤ r.inForceFrom)
+
+/-- Kontrola `anyDangling` rozhodne přesně predikát `Dangling`. -/
+theorem anyDangling_spec (r : Reference) (lives : List Life) :
+    anyDangling r lives = true ↔ ∃ l ∈ lives, Dangling r l := by
+  simp [anyDangling, Dangling, List.any_eq_true]
+
 end Lawcheck
