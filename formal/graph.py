@@ -123,7 +123,7 @@ def iter_items(path: Path) -> Iterator[dict[str, Any]]:
                 pos = end
                 yield item
             if not data:
-                return
+                raise ValueError(f"unterminated items array in {path}")
 
 
 def _iri_of(value: Any) -> str | None:
