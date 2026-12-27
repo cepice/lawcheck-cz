@@ -198,6 +198,13 @@ class StreamingTests(unittest.TestCase):
             path.write_text(json.dumps({"položky": items}, indent=2, ensure_ascii=False), encoding="utf-8")
             self.assertEqual(list(iter_items(path)), items)
 
+    def test_truncated_array(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "incomplete.json"
+            path.write_text('{"položky":[{}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unterminated"):
+                list(iter_items(path))
+
     def test_limit(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "x.json"
